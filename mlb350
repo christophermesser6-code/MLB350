@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MLB-350 Color & Style Guide (No Ordering)</title>
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --card:#11131a;
+      --muted:#9aa3b2;
+      --text:#e8ecf3;
+      --line:#23283a;
+      --accent:#6ee7ff;
+      --accent2:#a78bfa;
+      --warn:#fbbf24;
+      --ok:#34d399;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(110,231,255,.18), transparent 60%),
+                  radial-gradient(900px 500px at 90% 10%, rgba(167,139,250,.16), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit}
+    .wrap{max-width:1200px;margin:0 auto;padding:22px}
+    header{
+      display:flex; gap:16px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;
+      padding:18px 18px 14px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(17,19,26,.95), rgba(17,19,26,.7));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    h1{margin:0;font-size:22px;letter-spacing:.2px}
+    .sub{margin-top:6px;color:var(--muted);line-height:1.35;max-width:78ch}
+    .badgeRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .badge{
+      font-size:12px; color:var(--text);
+      border:1px solid var(--line);
+      padding:6px 10px; border-radius:999px;
+      background: rgba(255,255,255,.03);
+    }
+    .badge strong{color:var(--accent)}
+    .right{
+      min-width:280px;
+      display:flex; flex-direction:column; gap:10px;
+      align-items:flex-end;
+    }
+    .pill{
+      width:100%;
+      display:flex; gap:10px; align-items:center;
+      border:1px solid var(--line);
+      border-radius: 999px;
+      padding:10px 12px;
+      background: rgba(255,255,255,.03);
+    }
+    .pill input{
+      width:100%;
+      border:0; outline:0;
+      background: transparent;
+      color: var(--text);
+      font-size:14px;
+    }
+    .smallNote{
+      font-size:12px; color:var(--muted);
+      text-align:right; line-height:1.3;
+    }
+
+    .controls{
+      margin-top:14px;
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .filters{
+      display:flex; gap:8px; flex-wrap:wrap;
+      align-items:center;
+    }
+    .chip{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      padding:8px 10px;
+      border-radius: 999px;
+      font-size:13px;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .05s ease, background .15s ease, border-color .15s ease;
+    }
+    .chip:hover{transform: translateY(-1px); border-color: rgba(110,231,255,.5)}
+    .chip.active{
+      background: rgba(110,231,255,.15);
+      border-color: rgba(110,231,255,.7);
+    }
+    .meta{
+      display:flex; gap:10px; flex-wrap:wrap;
+      align-items:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .meta .dot{opacity:.6}
+    .btn{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      padding:9px 12px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-size:13px;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .btn:hover{border-color: rgba(167,139,250,.7); background: rgba(167,139,250,.10)}
+    .btn:active{transform: translateY(1px)}
+    .btn.primary{
+      border-color: rgba(110,231,255,.7);
+      background: rgba(110,231,255,.12);
+    }
+
+    .grid{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap:12px;
+    }
+    @media (max-width: 1060px){ .grid{grid-template-columns: repeat(3, 1fr);} }
+    @media (max-width: 780px){ .grid{grid-template-columns: repeat(2, 1fr);} }
+    @media (max-width: 520px){ .grid{grid-template-columns: 1fr;} }
+
+    .card{
+      border:1px solid var(--line);
+      background: rgba(17,19,26,.85);
+      border-radius: var(--radius);
+      overflow:hidden;
+      box-shadow: 0 8px 18px rgba(0,0,0,.25);
+      display:flex;
+      flex-direction:column;
+      min-height: 310px;
+    }
+    .thumb{
+      height: 160px;
+      display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.1));
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+    .thumb img{
+      width: 85%;
+      max-height: 145px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 12px rgba(0,0,0,.35));
+    }
+    .thumb .noimg{
+      width: 85%;
+      height: 120px;
+      border-radius: 14px;
+      border: 1px dashed rgba(154,163,178,.35);
+      display:flex; align-items:center; justify-content:center;
+      color: rgba(154,163,178,.8);
+      font-size: 13px;
+      padding: 10px;
+      text-align:center;
+    }
+    .content{
+      padding: 12px 12px 14px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      flex:1;
+    }
+    .titleRow{
+      display:flex; gap:10px; align-items:flex-start; justify-content:space-between;
+    }
+    .team{font-weight:700;font-size:14px;line-height:1.2}
+    .code{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size:12px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(110,231,255,.45);
+      background: rgba(110,231,255,.08);
+      color: var(--accent);
+      white-space:nowrap;
+    }
+    .color{color:var(--text);font-size:13px}
+    .tagRow{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{
+      font-size:12px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(154,163,178,.25);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+    }
+    .tag.home{border-color: rgba(52,211,153,.35); color: rgba(52,211,153,.95); background: rgba(52,211,153,.08)}
+    .tag.road{border-color: rgba(251,191,36,.35); color: rgba(251,191,36,.95); background: rgba(251,191,36,.08)}
+    .tag.legacy{border-color: rgba(167,139,250,.4); color: rgba(167,139,250,.95); background: rgba(167,139,250,.10)}
+    .tag.alt{border-color: rgba(110,231,255,.35); color: rgba(110,231,255,.95); background: rgba(110,231,255,.08)}
+    .desc{color:var(--muted);font-size:12px;line-height:1.35;margin-top:auto}
+    .cardActions{
+      display:flex; gap:8px; margin-top:8px;
+    }
+    .cardActions .btn{flex:1;border-radius: 12px;padding:9px 10px}
+
+    /* modal */
+    .overlay{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.6);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:50;
+    }
+    .overlay.open{display:flex}
+    .modal{
+      max-width: 860px;
+      width:100%;
+      border:1px solid var(--line);
+      background: rgba(17,19,26,.95);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .modalTop{
+      padding:14px 16px;
+      display:flex; justify-content:space-between; align-items:center;
+      border-bottom:1px solid var(--line);
+    }
+    .modalTop .x{
+      border:1px solid var(--line);
+      width:36px;height:36px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;
+      background: rgba(255,255,255,.03);
+    }
+    .modalBody{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:0;
+    }
+    @media (max-width: 760px){
+      .modalBody{grid-template-columns: 1fr;}
+    }
+    .modalImg{
+      padding:16px;
+      border-right:1px solid var(--line);
+      display:flex;align-items:center;justify-content:center;
+      min-height: 320px;
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.12));
+    }
+    .modalImg img{width:92%;max-height:420px;object-fit:contain;filter: drop-shadow(0 14px 16px rgba(0,0,0,.4))}
+    .modalInfo{padding:16px}
+    .modalInfo h2{margin:0 0 6px;font-size:18px}
+    .modalInfo .line{color:var(--muted);font-size:13px;line-height:1.45}
+    .infoBlock{
+      margin-top:12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      border-radius: 14px;
+      padding:12px;
+    }
+    .infoBlock .label{font-size:12px;color:var(--muted);margin-bottom:6px}
+    .infoBlock .big{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size:14px;
+      color: var(--accent);
+      word-break: break-word;
+    }
+    footer{
+      margin-top:16px;
+      color: rgba(154,163,178,.9);
+      font-size:12px;
+      line-height:1.45;
+      padding: 14px 4px 6px;
+    }
+    .toast{
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 16px;
+      background: rgba(17,19,26,.95);
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      display:none;
+      z-index:60;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .toast.show{display:block}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>MLB-350 Hat Color & Style Guide</h1>
+        <div class="sub">
+          This page is for <b>viewing options only</b> — no checkout, no cart.
+          Pick your team + color option, then send us the <b>Style Code</b> so we order the right one.
+        </div>
+        <div class="badgeRow">
+          <div class="badge"><strong>HOME &amp; ROAD</strong> = standard team colorway</div>
+          <div class="badge"><strong>LEGACY</strong> = throwback / Cooperstown-style option</div>
+          <div class="badge"><strong>ALTERNATE</strong> = team’s alternate colorway</div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="pill" title="Search team, color, or code">
+          🔎
+          <input id="search" placeholder="Search: Yankees, Navy, 1YNH…" autocomplete="off" />
+        </div>
+        <div class="smallNote">
+          Tip: if a hat tile has no photo yet, you can add one later by pasting the image URL into the data list.
+        </div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="filters" id="filters"></div>
+      <div class="meta">
+        <span id="count"></span>
+        <span class="dot">•</span>
+        <button class="btn" id="clearBtn">Clear filters</button>
+        <button class="btn primary" id="copyHowBtn">Copy “How to request”</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <footer>
+      Hat features (mid–low crown, structured, hook/loop closure, wicking sweatband, black anti-glare undervisor, youth/adult availability) are based on the MLB-350 product listing. :contentReference[oaicite:2]{index=2}
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Hat details">
+    <div class="modal">
+      <div class="modalTop">
+        <div style="font-weight:700" id="modalTitle">Hat</div>
+        <div class="x" id="closeModal" title="Close">✕</div>
+      </div>
+      <div class="modalBody">
+        <div class="modalImg" id="modalImg"></div>
+        <div class="modalInfo">
+          <h2 id="modalTeam">Team</h2>
+          <div class="line" id="modalLine"></div>
+
+          <div class="infoBlock">
+            <div class="label">Style code to order</div>
+            <div class="big" id="modalCode"></div>
+          </div>
+
+          <div class="infoBlock">
+            <div class="label">Customer-friendly description</div>
+            <div class="line" id="modalDesc"></div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn primary" id="copyRequestBtn">Copy this request</button>
+            <button class="btn" id="copyCodeBtn">Copy code only</button>
+          </div>
+
+          <div class="line" style="margin-top:12px">
+            Note: This page is informational only — we take orders by message/invoice so we can confirm availability, size (Adult/Youth), and quantity.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied</div>
+
+  <script>
+    // ---- Data (from the MLB-350 listing) ----
+    // Add/replace imageUrl values anytime (right-click hat image on supplier page > "Copy image address").
+    const hats = [
+      { team:"Arizona Diamondbacks", color:"Purple", code:"1AZL", label:"Legacy", family:"Purple", imageUrl:"https://wholesale.legendaryheadwear.com/media/catalog/product/m/l/mlb_350_arizonadiamondbacks02.jpg?bg-color=255%2C255%2C255&canvas=222%3A200&fit=bounds&height=200&quality=80&width=222" },
+      { team:"Arizona Diamondbacks", color:"Red/Black", code:"1AZH", label:"Home & Road", family:"Red", imageUrl:"" },
+      { team:"Arizona Diamondbacks", color:"Black/Teal", code:"", label:"", family:"Black", imageUrl:"" }, // code not shown in the text list excerpt
+      { team:"Atlanta Braves", color:"Navy/Red", code:"1ATH", label:"Home", family:"Navy", imageUrl:"https://wholesale.legendaryheadwear.com/media/catalog/product/m/l/mlb-350_atlanta-braves-1ath-navy-red_02.jpg?bg-color=255%2C255%2C255&canvas=222%3A200&fit=bounds&height=200&quality=80&width=222" },
+      { team:"Atlanta Braves", color:"White/Royal", code:"1ATL", label:"Legacy", family:"White", imageUrl:"" },
+      { team:"Baltimore Orioles", color:"White/Black/Orange", code:"1BAH", label:"Home", family:"White", imageUrl:"" },
+      { team:"Boston Red Sox", color:"Navy", code:"1BOH", label:"Home & Road", family:"Navy", imageUrl:"" },
+      { team:"Chicago Cubs", color:"Blue/Royal", code:"1CUL", label:"Legacy", family:"Blue", imageUrl:"" },
+      { team:"Chicago Cubs", color:"Royal", code:"1CUH", label:"Home & Road", family:"Blue", imageUrl:"" },
+      { team:"Chicago White Sox", color:"Black", code:"1SOH", label:"Home & Road", family:"Black", imageUrl:"" },
+      { team:"Chicago White Sox", color:"White/Navy/Red", code:"1SOL", label:"Legacy", family:"White", imageUrl:"" },
+      { team:"Cincinnati Reds", color:"Red", code:"1CIH", label:"Home", family:"Red", imageUrl:"" },
+      { team:"Cincinnati Reds", color:"Red/Black", code:"1CIR", label:"Road", family:"Red", imageUrl:"" },
+      { team:"Cleveland Guardians", color:"Navy/Red", code:"1CGH", label:"Home", family:"Navy", imageUrl:"" },
+      { team:"Colorado Rockies", color:"Black", code:"1COH", label:"Home & Road", family:"Black", imageUrl:"" },
+      { team:"Colorado Rockies", color:"Black/Purple", code:"1COA", label:"Alternate", family:"Purple", imageUrl:"" },
+      { team:"Detroit Tigers", color:"Navy", code:"1DEH", label:"Home", family:"Navy", imageUrl:"" },
+      { team:"Houston Astros", color:"Navy", code:"1HOH", label:"Home", family:"Navy", imageUrl:"" },
+      { team:"Kansas City Royals", color:"Royal", code:"1KCH", label:"Home & Road", family:"Blue", imageUrl:"" },
+      { team:"Los Angeles Angels", color:"Red", code:"1ANH", label:"Home & Road", family:"Red", imageUrl:"" },
+      { team:"Los Angeles Dodgers", color:"Royal", code:"1LAH", label:"Home & Road", family:"Blue", imageUrl:"" },
+      { team:"Miami Marlins", color:"Black", code:"1MIH", label:"Home & Road", family:"Black", imageUrl:"" },
+      { team:"Milwaukee Brewers", color:"Navy", code:"1MLH", label:"Home & Road", family:"Navy", imageUrl:"" },
+      { team:"Minnesota Twins", color:"Navy", code:"1MNH", label:"Home", family:"Navy", imageUrl:"" },
+      { team:"Montreal Expos", color:"White/Red/Royal", code:"1MOL", label:"Legacy", family:"White", imageUrl:"" },
+      { team:"New York Mets", color:"Royal", code:"1MEH", label:"Home & Road", family:"Blue", imageUrl:"" },
+      { team:"New York Yankees", color:"Navy", code:"1YNH", label:"Home & Road", family:"Navy", imageUrl:"https://wholesale.legendaryheadwear.com/media/catalog/product/m/l/mlb-350_new-york-yankees-1ynh-navy_02.jpg?bg-color=255%2C255%2C255&canvas=222%3A200&fit=bounds&height=200&quality=80&width=222" },
+      { team:"Oakland Athletics", color:"Dark Green/Gold", code:"1OAH", label:"Home", family:"Green", imageUrl:"" },
+      { team:"Oakland Athletics", color:"Kelly Green", code:"1OAL", label:"Legacy", family:"Green", imageUrl:"" },
+      { team:"Philadelphia Phillies", color:"Maroon", code:"1PHAS", label:"Alternate", family:"Maroon", imageUrl:"" },
+      { team:"Philadelphia Phillies", color:"Red", code:"1PHH", label:"Home & Road", family:"Red", imageUrl:"" },
+      { team:"Pittsburgh Pirates", color:"Black", code:"1PTH", label:"Home & Road", family:"Black", imageUrl:"" },
+      { team:"San Diego Padres", color:"Brown", code:"1SDH", label:"Home", family:"Brown", imageUrl:"https://wholesale.legendaryheadwear.com/media/catalog/product/m/l/mlb-350_padres-1sdh-brown_02_1.jpg?bg-color=255%2C255%2C255&canvas=222%3A200&fit=bounds&height=200&quality=80&width=222" },
+      { team:"San Francisco Giants", color:"Black", code:"1SFH", label:"Home & Road", family:"Black", imageUrl:"" },
+      { team:"Seattle Mariners", color:"Navy", code:"1SEH", label:"Home & Road", family:"Navy", imageUrl:"" },
+      { team:"Seattle Mariners", color:"Royal", code:"1SEL", label:"Legacy", family:"Blue", imageUrl:"" },
+      { team:"St. Louis Cardinals", color:"Navy/Red", code:"1STAS", label:"Alternate 2", family:"Navy", imageUrl:"" },
+      { team:"St. Louis Cardinals", color:"Red", code:"1STH", label:"Home & Road", family:"Red", imageUrl:"" },
+      { team:"Tampa Bay Rays", color:"(not specified)", code:"1TBH", label:"Home & Road", family:"Navy", imageUrl:"" },
+      { team:"Tampa Bay Rays", color:"Navy", code:"1TBA", label:"Alternate", family:"Navy", imageUrl:"" },
+      { team:"Texas Rangers", color:"Royal", code:"1TXH", label:"Home & Road", family:"Blue", imageUrl:"" },
+      { team:"Toronto Blue Jays", color:"Royal", code:"1TOH", label:"Home & Road", family:"Blue", imageUrl:"" },
+      { team:"Washington Nationals", color:"Red", code:"1WNA", label:"Alternate", family:"Red", imageUrl:"" },
+      { team:"Washington Nationals", color:"White/Navy/Red", code:"1WNH", label:"Home", family:"White", imageUrl:"" },
+    ];
+
+    // Basic explanations for labels
+    function labelExplain(label){
+      const l = (label || "").toLowerCase();
+      if(l.includes("legacy")) return "Legacy (throwback / Cooperstown-style colorway).";
+      if(l.includes("alternate")) return "Alternate colorway (team’s alternate look).";
+      if(l.includes("home & road")) return "Standard team colorway used for home/road.";
+      if(l.includes("home")) return "Home colorway (standard home look).";
+      if(l.includes("road")) return "Road colorway (standard road look).";
+      return "Team colorway option.";
+    }
+
+    const FILTERS = [
+      { key:"All", fn: () => true },
+      { key:"Black", fn: h => h.family === "Black" },
+      { key:"Navy", fn: h => h.family === "Navy" },
+      { key:"Blue/Royal", fn: h => h.family === "Blue" },
+      { key:"Red", fn: h => h.family === "Red" },
+      { key:"White", fn: h => h.family === "White" },
+      { key:"Green", fn: h => h.family === "Green" },
+      { key:"Purple/Maroon", fn: h => (h.family === "Purple" || h.family === "Maroon") },
+      { key:"Brown", fn: h => h.family === "Brown" },
+      { key:"Legacy only", fn: h => (h.label || "").toLowerCase().includes("legacy") },
+    ];
+
+    let activeFilter = "All";
+    let searchTerm = "";
+
+    const grid = document.getElementById("grid");
+    const filtersEl = document.getElementById("filters");
+    const countEl = document.getElementById("count");
+    const searchEl = document.getElementById("search");
+    const clearBtn = document.getElementById("clearBtn");
+    const copyHowBtn = document.getElementById("copyHowBtn");
+
+    // modal
+    const overlay = document.getElementById("overlay");
+    const closeModal = document.getElementById("closeModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalTeam = document.getElementById("modalTeam");
+    const modalLine = document.getElementById("modalLine");
+    const modalImg = document.getElementById("modalImg");
+    const modalCode = document.getElementById("modalCode");
+    const modalDesc = document.getElementById("modalDesc");
+    const copyRequestBtn = document.getElementById("copyRequestBtn");
+    const copyCodeBtn = document.getElementById("copyCodeBtn");
+
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg="Copied"){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1200);
+    }
+
+    function copyText(text){
+      navigator.clipboard.writeText(text).then(() => showToast("Copied to clipboard"));
+    }
+
+    function renderFilters(){
+      filtersEl.innerHTML = "";
+      FILTERS.forEach(f => {
+        const d = document.createElement("div");
+        d.className = "chip" + (activeFilter === f.key ? " active" : "");
+        d.textContent = f.key;
+        d.onclick = () => { activeFilter = f.key; render(); renderFilters(); };
+        filtersEl.appendChild(d);
+      });
+    }
+
+    function matchesSearch(h){
+      if(!searchTerm) return true;
+      const s = searchTerm.toLowerCase();
+      return (
+        (h.team || "").toLowerCase().includes(s) ||
+        (h.color || "").toLowerCase().includes(s) ||
+        (h.code || "").toLowerCase().includes(s) ||
+        (h.label || "").toLowerCase().includes(s)
+      );
+    }
+
+    function tagClass(label){
+      const l = (label || "").toLowerCase();
+      if(l.includes("legacy")) return "legacy";
+      if(l.includes("alternate")) return "alt";
+      if(l.includes("home & road")) return "home";
+      if(l === "home") return "home";
+      if(l === "road") return "road";
+      return "";
+    }
+
+    function openHat(h){
+      overlay.classList.add("open");
+      const niceLabel = h.label ? h.label : "Option";
+      modalTitle.textContent = `${h.team} • ${niceLabel}`;
+      modalTeam.textContent = h.team;
+      modalLine.textContent = `${h.color || "Colorway"} • ${niceLabel} • Color family: ${h.family || "—"}`;
+
+      modalCode.textContent = h.code ? h.code : "(code not listed)";
+      modalDesc.textContent = `${(h.color || "This option")} — ${labelExplain(h.label)} Use the style code above when requesting an order.`;
+
+      modalImg.innerHTML = "";
+      if(h.imageUrl){
+        const img = document.createElement("img");
+        img.src = h.imageUrl;
+        img.alt = `${h.team} ${h.color} ${h.code}`;
+        img.loading = "lazy";
+        modalImg.appendChild(img);
+      } else {
+        const div = document.createElement("div");
+        div.className = "noimg";
+        div.style.width="92%";
+        div.style.height="220px";
+        div.innerHTML = "No image on this tile yet.<br><br>Add an imageUrl in the data list to show the hat here.";
+        modalImg.appendChild(div);
+      }
+
+      const requestLine = `REQUEST: MLB-350 — ${h.team} — ${h.color || "Colorway"} — Code: ${h.code || "(unknown)"} — Option: ${h.label || "—"} — Qty: ___ — Size: Adult/Youth`;
+      copyRequestBtn.onclick = () => copyText(requestLine);
+      copyCodeBtn.onclick = () => copyText(h.code || "");
+    }
+
+    function closeHat(){
+      overlay.classList.remove("open");
+    }
+
+    overlay.addEventListener("click", (e) => {
+      if(e.target === overlay) closeHat();
+    });
+    closeModal.addEventListener("click", closeHat);
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape") closeHat();
+    });
+
+    function render(){
+      const filterFn = (FILTERS.find(f => f.key === activeFilter) || FILTERS[0]).fn;
+
+      const filtered = hats
+        .filter(filterFn)
+        .filter(matchesSearch)
+        .sort((a,b) => (a.team||"").localeCompare(b.team||"") || (a.color||"").localeCompare(b.color||""));
+
+      countEl.textContent = `${filtered.length} option${filtered.length===1?"":"s"} shown`;
+
+      grid.innerHTML = "";
+      filtered.forEach(h => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const thumb = document.createElement("div");
+        thumb.className = "thumb";
+        if(h.imageUrl){
+          const img = document.createElement("img");
+          img.src = h.imageUrl;
+          img.alt = `${h.team} ${h.color} ${h.code}`;
+          img.loading = "lazy";
+          thumb.appendChild(img);
+        } else {
+          const no = document.createElement("div");
+          no.className = "noimg";
+          no.textContent = "No photo on this tile yet.\n(Still valid to order by code.)";
+          thumb.appendChild(no);
+        }
+
+        const content = document.createElement("div");
+        content.className = "content";
+
+        const titleRow = document.createElement("div");
+        titleRow.className = "titleRow";
+
+        const team = document.createElement("div");
+        team.className = "team";
+        team.textContent = h.team;
+
+        const code = document.createElement("div");
+        code.className = "code";
+        code.textContent = h.code ? h.code : "NO CODE";
+
+        titleRow.appendChild(team);
+        titleRow.appendChild(code);
+
+        const color = document.createElement("div");
+        color.className = "color";
+        color.textContent = h.color ? h.color : "Colorway not specified";
+
+        const tagRow = document.createElement("div");
+        tagRow.className = "tagRow";
+        const t = document.createElement("div");
+        t.className = "tag " + tagClass(h.label);
+        t.textContent = h.label ? h.label.toUpperCase() : "OPTION";
+        tagRow.appendChild(t);
+
+        const fam = document.createElement("div");
+        fam.className = "tag";
+        fam.textContent = (h.family || "—") + " FAMILY";
+        tagRow.appendChild(fam);
+
+        const desc = document.createElement("div");
+        desc.className = "desc";
+        desc.textContent = labelExplain(h.label);
+
+        const actions = document.createElement("div");
+        actions.className = "cardActions";
+        const view = document.createElement("button");
+        view.className = "btn primary";
+        view.textContent = "View details";
+        view.onclick = () => openHat(h);
+
+        const copy = document.createElement("button");
+        copy.className = "btn";
+        copy.textContent = "Copy request";
+        copy.onclick = () => {
+          const requestLine = `REQUEST: MLB-350 — ${h.team} — ${h.color || "Colorway"} — Code: ${h.code || "(unknown)"} — Option: ${h.label || "—"} — Qty: ___ — Size: Adult/Youth`;
+          copyText(requestLine);
+        };
+
+        actions.appendChild(view);
+        actions.appendChild(copy);
+
+        content.appendChild(titleRow);
+        content.appendChild(color);
+        content.appendChild(tagRow);
+        content.appendChild(desc);
+        content.appendChild(actions);
+
+        card.appendChild(thumb);
+        card.appendChild(content);
+
+        grid.appendChild(card);
+      });
+    }
+
+    searchEl.addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim();
+      render();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      activeFilter = "All";
+      searchTerm = "";
+      searchEl.value = "";
+      renderFilters();
+      render();
+      showToast("Cleared");
+    });
+
+    copyHowBtn.addEventListener("click", () => {
+      const how = [
+        "HOW TO REQUEST (NO ONLINE ORDERING):",
+        "1) Team name",
+        "2) Color option (Home/Road, Legacy, Alternate)",
+        "3) Style Code (example: 1YNH)",
+        "4) Quantity + Size (Adult/Youth)",
+        "",
+        "Example:",
+        "REQUEST: MLB-350 — New York Yankees — Navy — Code: 1YNH — Option: HOME & ROAD — Qty: 12 — Size: Adult"
+      ].join("\n");
+      copyText(how);
+    });
+
+    renderFilters();
+    render();
+  </script>
+</body>
+</html>
